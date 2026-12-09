@@ -52,12 +52,7 @@ public class CborUtils {
     final ByteArrayInputStream bais = new ByteArrayInputStream(data);
     final CborDecoder decoder = new CborDecoder(bais);
     decoder.setMaxPreallocationSize(data.length);
-    final List<DataItem> dataItems;
-    try {
-      dataItems = new CborDecoder(bais).decode();
-    } catch (OutOfMemoryError e) {
-      throw new CborException("CBOR declared size exceeds input length", e);
-    }
+    final List<DataItem> dataItems = decoder.decode();
     if (dataItems.size() != 1) {
       throw new CborException("Byte stream cannot be decoded properly. Expected 1 item, found "
           + dataItems.size());
