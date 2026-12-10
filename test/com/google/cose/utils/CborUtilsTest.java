@@ -168,4 +168,13 @@ public class CborUtilsTest {
     Assert.assertFalse(CborUtils.isNull(SimpleValue.TRUE));
     Assert.assertFalse(CborUtils.isNull(new UnicodeString("not null")));
   }
+
+  @Test
+  public void testDecodeDeclaredLengthExceedsInputThrowsCborExceptionWithoutOom() {
+    byte[] oversizedHeader =
+        new byte[] {(byte) 0x9a, (byte) 0x7f, (byte) 0xff, (byte) 0xff, (byte) 0xff};
+    CborException exception =
+        Assert.assertThrows(CborException.class, () -> CborUtils.decode(oversizedHeader));
+    Assert.assertNull(exception.getCause());
+  }
 }
