@@ -311,9 +311,13 @@ public class CoseUtils {
     }
 
     if (algorithm == null) {
-      algorithm = Algorithm.fromCoseAlgorithmId(
+      int coseAlgorithmId =
           CborUtils.asInteger(
-              message.findAttributeInProtectedHeaders(Headers.MESSAGE_HEADER_ALGORITHM)));
+              message.findAttributeInProtectedHeaders(Headers.MESSAGE_HEADER_ALGORITHM));
+      algorithm = Algorithm.fromCoseAlgorithmId(coseAlgorithmId);
+      if (algorithm == null) {
+        throw new CoseException("Unsupported COSE algorithm ID: " + coseAlgorithmId);
+      }
     }
 
     Map protectedHeaders = message.getProtectedHeaders();

@@ -1,5 +1,7 @@
 package com.google.cose.utils;
 
+import static com.google.common.truth.Truth.assertThat;
+import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 
@@ -116,5 +118,28 @@ public class CoseUtilsTest {
 
     // Signature verification should succeed when no algorithm is passed
     CoseUtils.verifyCoseSign1Message(key, coseSign1, null, null, null);
+  }
+
+  @Test
+  public void testSign1WithUnknownAlgorithmHeaderThrowsCoseException()
+      throws CborException, CoseException {
+    Ec2SigningKey key = Ec2SigningKey.generateKey(Algorithm.SIGNING_ALGORITHM_ECDSA_SHA_256);
+    Map protectedHeaders =
+        new Map().put(new UnsignedInteger(Headers.MESSAGE_HEADER_ALGORITHM), new UnsignedInteger(999));
+    Sign1Message coseSign1 =
+        CoseUtils.generateCoseSign1(
+            key,
+            protectedHeaders,
+            new Map(),
+            "test".getBytes(UTF_8),
+            null,
+            null,
+            Algorithm.SIGNING_ALGORITHM_ECDSA_SHA_256);
+
+    CoseException exception =
+        assertThrows(
+            CoseException.class,
+            () -> CoseUtils.verifyCoseSign1Message(key, coseSign1, null, null, null));
+    assertThat(exception).hasMessageThat().contains("Unsupported COSE algorithm ID: 999");
   }
 }
