@@ -114,7 +114,7 @@ public class CborUtils {
     }
     Array item = asArray(dataItem);
     if (item.getDataItems().size() != length) {
-      throw new CborException(String.format("Expected %s to be of size %d, recieved %d",
+      throw new CborException(String.format("Expected %s to be of size %d, received %d",
           semanticName, length, item.getDataItems().size()));
     }
     return item;

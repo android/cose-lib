@@ -30,7 +30,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Implements COSE_Encrpyt message structure.
+ * Implements COSE_Encrypt message structure.
  */
 public class EncryptMessage extends CoseMessage {
   private final byte[] ciphertext;
