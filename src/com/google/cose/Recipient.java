@@ -122,7 +122,7 @@ public class Recipient extends CoseMessage {
       }
     } else if (messageDataItems.size() != 3) {
       throw new CoseException("Error while decoding recipient array. Expected 3 or 4 items, "
-          + "recieved " + messageDataItems.size());
+          + "received " + messageDataItems.size());
     }
     return Recipient.builder()
         .withProtectedHeaders(CoseUtils.asProtectedHeadersMap(messageDataItems.get(0)))
